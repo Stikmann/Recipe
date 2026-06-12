@@ -1,8 +1,10 @@
-<h1>Categories</h1>
+<a href="{{ route('language.switch', 'en') }}">EN</a> |
+<a href="{{ route('language.switch', 'lv') }}">LV</a>
+<h1>{{ __('messages.categories') }}</h1>
 
 @auth
     @if(auth()->user()->isAdmin())
-        <a href="/categories/create">Create Category</a>
+        <a href="/categories/create">  {{ __('messages.create_category') }} </a>
     @endif
 @endauth
 
@@ -14,13 +16,13 @@
 
         @auth
             @if(auth()->user()->isAdmin())
-                <a href="/categories/{{ $category->id }}/edit">Edit</a>
+                <a href="/categories/{{ $category->id }}/edit"> {{ __('messages.edit') }} </a>
 
                 <form method="POST" action="/categories/{{ $category->id }}" style="display:inline;">
                     @csrf
                     @method('DELETE')
 
-                    <button type="submit">Delete</button>
+                    <button type="submit"> {{ __('messages.delete') }} </button>
                 </form>
             @endif
         @endauth

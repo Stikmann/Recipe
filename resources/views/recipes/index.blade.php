@@ -1,8 +1,13 @@
-<h1>Recipes</h1>
+<a href="{{ route('language.switch', 'en') }}">EN</a> |
+<a href="{{ route('language.switch', 'lv') }}">LV</a>
+
+<h1>{{ __('messages.recipes') }}</h1>
 
 @auth
     @if(auth()->user()->isAdmin())
-        <a href="/recipes/create">Create Recipe</a>
+<a href="{{ route('recipes.create') }}">
+    {{ __('messages.create_recipe') }}
+</a>
     @endif
 @endauth
 
@@ -11,12 +16,12 @@
     <input
         type="text"
         name="search"
-        placeholder="Search recipes"
+        placeholder="{{ __('messages.search') }}"
         value="{{ request('search') }}"
     >
 
     <select name="category_id">
-        <option value="">All Categories</option>
+        <option value="">{{ __('messages.categories') }}</option>
 
         @foreach($categories as $category)
             <option
@@ -28,9 +33,9 @@
         @endforeach
     </select>
 
-    <button type="submit">
-        Search
-    </button>
+   <button type="submit">
+    {{ __('messages.search') }}
+</button>
 
 </form>
 
@@ -40,24 +45,24 @@
     <div>
         <h2>{{ $recipe->name }}</h2>
 
-        <p><strong>Description:</strong> {{ $recipe->description }}</p>
+       <p><strong>{{ __('messages.description') }}:</strong> {{ $recipe->description }}</p>
 
-        <p><strong>Preparation Steps:</strong> {{ $recipe->preparation_steps }}</p>
+<p><strong>{{ __('messages.preparation_steps') }}:</strong> {{ $recipe->preparation_steps }}</p>
 
-        <p><strong>Category:</strong> {{ $recipe->category->name }}</p>
+<p><strong>{{ __('messages.category') }}:</strong> {{ $recipe->category->name }}</p>
 
-        <a href="{{ route('recipes.show', $recipe->id) }}">View</a>
-      
-        @auth
+<a href="{{ route('recipes.show', $recipe->id) }}">{{ __('messages.view') }}</a>
+
+@auth
     @if(auth()->user()->isAdmin())
-<a href="{{ route('recipes.edit', $recipe->id) }}">Edit</a>
+        <a href="{{ route('recipes.edit', $recipe->id) }}">{{ __('messages.edit') }}</a>
 
-<form action="{{ route('recipes.destroy', $recipe->id) }}" method="POST">
-    @csrf
-    @method('DELETE')
+        <form action="{{ route('recipes.destroy', $recipe->id) }}" method="POST">
+            @csrf
+            @method('DELETE')
 
-    <button type="submit">Delete</button>
-     </form>
+            <button type="submit">{{ __('messages.delete') }}</button>
+        </form>
     @endif
 @endauth
 

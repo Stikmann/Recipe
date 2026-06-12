@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'recipes' => 'Recipes',
+    'categories' => 'Categories',
+    'create_recipe' => 'Create Recipe',
+    'edit_recipe' => 'Edit Recipe',
+    'save_recipe' => 'Save Recipe',
+    'update_recipe' => 'Update Recipe',
+    'name' => 'Name',
+    'category' => 'Category',
+    'description' => 'Description',
+    'preparation_steps' => 'Preparation Steps',
+    'public' => 'Public',
+    'search' => 'Search',
+    'comments' => 'Comments',
+    'add_comment' => 'Add Comment',
+    'delete_comment' => 'Delete Comment',
+    'back' => 'Back',
+    'create_category' => 'Create Category',
+    'edit_category' => 'Edit Category',
+    'save_category' => 'Save Category',
+    'update_category' => 'Update Category',
+    'category_name' => 'Category Name',
+    'edit' => 'Edit',
+    'delete' => 'Delete',
+    'view' => 'View',
+];

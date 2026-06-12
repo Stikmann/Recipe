@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'recipes' => 'Receptes',
+    'categories' => 'Kategorijas',
+    'create_recipe' => 'Izveidot recepti',
+    'edit_recipe' => 'Rediģēt recepti',
+    'save_recipe' => 'Saglabāt recepti',
+    'update_recipe' => 'Atjaunināt recepti',
+    'name' => 'Nosaukums',
+    'category' => 'Kategorija',
+    'description' => 'Apraksts',
+    'preparation_steps' => 'Pagatavošanas soļi',
+    'public' => 'Publisks',
+    'search' => 'Meklēt',
+    'comments' => 'Komentāri',
+    'add_comment' => 'Pievienot komentāru',
+    'delete_comment' => 'Dzēst komentāru',
+    'back' => 'Atpakaļ',
+    'create_category' => 'Izveidot kategoriju',
+    'edit_category' => 'Rediģēt kategoriju',
+    'save_category' => 'Saglabāt kategoriju',
+    'update_category' => 'Atjaunināt kategoriju',
+    'category_name' => 'Kategorijas nosaukums',
+    'edit' => 'Rediģēt',
+    'delete' => 'Dzēst',
+    'view' => 'Skatīt',
+];

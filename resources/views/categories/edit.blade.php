@@ -1,21 +1,20 @@
-<h1>Edit Category</h1>
+<h1>{{ __('messages.edit_category') }}</h1>
 
 <form method="POST" action="/categories/{{ $category->id }}">
     @csrf
     @method('PUT')
 
-    <label>Category Name:</label>
+   <label>{{ __('messages.category_name') }}</label>
     <br>
 
     <input type="text" name="name" value="{{ $category->name }}">
 
     <br><br>
 
-    <button type="submit">
-        Update Category
-    </button>
+    <button>{{ __('messages.update_category') }}</button>
+
 </form>
 
 <br>
 
-<a href="/categories">Back</a>
+<a href="/categories"> {{ __('messages.back') }} </a>

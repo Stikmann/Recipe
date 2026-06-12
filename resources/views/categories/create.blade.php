@@ -1,16 +1,15 @@
-<h1>Create Category</h1>
+<h1>{{ __('messages.create_category') }}</h1>
 
 <form method="POST" action="/categories">
     @csrf
 
-    <label>Category Name:</label>
+    <label>{{ __('messages.category_name') }}</label>
     <br>
 
     <input type="text" name="name">
 
     <br><br>
 
-    <button type="submit">
-        Save Category
-    </button>
+    <button>{{ __('messages.save_category') }}</button>
+
 </form>
