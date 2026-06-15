@@ -18,9 +18,9 @@ $table->foreignId('author_user_id')->constrained('users')->cascadeOnDelete();
 $table->string('name');
 $table->text('description');
 $table->text('preparation_steps');
-$table->string('image_path')->nullable();
 $table->boolean('visibility')->default(true);
 $table->timestamps();
+$table->string('image_path')->nullable();
         });
     }
 

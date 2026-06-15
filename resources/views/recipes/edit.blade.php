@@ -23,15 +23,18 @@
     <textarea name="description" required>{{ $recipe->description }}</textarea>
     <br><br>
 
-    <label>{{ __('messages.preparation_steps') }}</label><br>
-    <textarea name="preparation_steps" required>{{ $recipe->preparation_steps }}</textarea>
-    <br><br>
+   <label>{{ __('messages.preparation_steps') }}</label><br>
+<textarea name="preparation_steps" required>{{ $recipe->preparation_steps }}</textarea>
 
-    <label>
-        <input type="checkbox" name="visibility"
-            {{ $recipe->visibility ? 'checked' : '' }}>
-        {{ __('messages.public') }}
-    </label>
+<br><br>
+
+
+
+<label>
+    <input type="checkbox" name="visibility"
+        {{ $recipe->visibility ? 'checked' : '' }}>
+    {{ __('messages.public') }}
+</label>
     <br><br>
 
     <button type="submit">{{ __('messages.update_recipe') }}</button>

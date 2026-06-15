@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Recipe extends Model
 {
+     use SoftDeletes;
+ 
     protected $fillable = [
     'category_id',
     'author_user_id',
@@ -13,7 +16,11 @@ class Recipe extends Model
     'description',
     'preparation_steps',
     'visibility',
+
+    
+
 ];
+
 
 public function category()
 {

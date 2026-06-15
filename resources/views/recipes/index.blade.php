@@ -1,74 +1,114 @@
-<a href="{{ route('language.switch', 'en') }}">EN</a> |
-<a href="{{ route('language.switch', 'lv') }}">LV</a>
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 
-<h1>{{ __('messages.recipes') }}</h1>
+<div class="recipe-page">
 
-@auth
-    @if(auth()->user()->isAdmin())
-<a href="{{ route('recipes.create') }}">
-    {{ __('messages.create_recipe') }}
-</a>
-    @endif
-@endauth
+    <header class="top-bar">
+        <div class="logo">Recipe Book</div>
 
-<form method="GET" action="{{ route('recipes.index') }}">
+        <div class="nav">
+            <a href="{{ route('language.switch', 'en') }}">EN</a>
+            <a href="{{ route('language.switch', 'lv') }}">LV</a>
 
-    <input
-        type="text"
-        name="search"
-        placeholder="{{ __('messages.search') }}"
-        value="{{ request('search') }}"
-    >
+            @guest
+                <a class="btn" href="{{ route('login') }}">Login</a>
+                <a class="btn" href="{{ route('register') }}">Register</a>
+            @endguest
 
-    <select name="category_id">
-        <option value="">{{ __('messages.categories') }}</option>
+            @auth
+                <a class="btn" href="{{ route('profile.edit') }}">Profile</a>
+            @endauth
+        </div>
+    </header>
 
-        @foreach($categories as $category)
-            <option
-                value="{{ $category->id }}"
-                {{ request('category_id') == $category->id ? 'selected' : '' }}
-            >
-                {{ $category->name }}
-            </option>
-        @endforeach
-    </select>
+    <main class="container">
 
-   <button type="submit">
-    {{ __('messages.search') }}
-</button>
+        <div class="title-row">
+            <h1>{{ __('messages.recipes') }}</h1>
 
-</form>
+            @auth
+                <a class="primary-btn" href="{{ route('recipes.create') }}">
+                    {{ __('messages.create_recipe') }}
+                </a>
+            @endauth
+        </div>
 
-<hr>
+        <section class="filter-box">
+            <div class="filter-title">
+                <strong>Filter</strong>
+            </div>
 
-@foreach($recipes as $recipe)
-    <div>
-        <h2>{{ $recipe->name }}</h2>
+            <form method="GET" action="{{ route('recipes.index') }}" class="filter-form">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="{{ __('messages.search') }}"
+                    value="{{ request('search') }}"
+                >
 
-       <p><strong>{{ __('messages.description') }}:</strong> {{ $recipe->description }}</p>
+                <select name="category_id">
+                    <option value="">{{ __('messages.categories') }}</option>
 
-<p><strong>{{ __('messages.preparation_steps') }}:</strong> {{ $recipe->preparation_steps }}</p>
+                    @foreach($categories as $category)
+                        <option
+                            value="{{ $category->id }}"
+                            {{ request('category_id') == $category->id ? 'selected' : '' }}
+                        >
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
 
-<p><strong>{{ __('messages.category') }}:</strong> {{ $recipe->category->name }}</p>
+                <button type="submit">{{ __('messages.search') }}</button>
+            </form>
 
-<a href="{{ route('recipes.show', $recipe->id) }}">{{ __('messages.view') }}</a>
+            @auth
+                @if(auth()->user()->isAdmin())
+                    <div class="admin-links">
+                        <a href="{{ route('categories.index') }}">{{ __('messages.categories') }}</a>
+                        <a href="{{ route('categories.create') }}">{{ __('messages.create_category') }}</a>
+                    </div>
+                @endif
+            @endauth
+        </section>
 
-@auth
-    @if(auth()->user()->isAdmin())
-        <a href="{{ route('recipes.edit', $recipe->id) }}">{{ __('messages.edit') }}</a>
+        <section class="recipe-grid">
+            @foreach($recipes as $recipe)
+                <div class="recipe-card">
+                    <div class="image-placeholder">
+                        <span>Recipe</span>
+                    </div>
 
-        <form action="{{ route('recipes.destroy', $recipe->id) }}" method="POST">
-            @csrf
-            @method('DELETE')
+                    <h2>{{ $recipe->name }}</h2>
 
-            <button type="submit">{{ __('messages.delete') }}</button>
-        </form>
-    @endif
-@endauth
+                    <p class="category">
+                        {{ $recipe->category->name }}
+                    </p>
 
+                    <p>{{ $recipe->description }}</p>
 
+                    <div class="card-actions">
+                        <a href="{{ route('recipes.show', $recipe->id) }}">
+                            {{ __('messages.view') }}
+                        </a>
 
+                        @auth
+                            @if(auth()->user()->isAdmin() || auth()->id() === $recipe->author_user_id)
+                                <a href="{{ route('recipes.edit', $recipe->id) }}">
+                                    {{ __('messages.edit') }}
+                                </a>
+
+                                <form action="{{ route('recipes.destroy', $recipe->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit">{{ __('messages.delete') }}</button>
+                                </form>
+                            @endif
+                        @endauth
+                    </div>
+                </div>
+            @endforeach
+        </section>
+
+    </main>
 </div>
-
-<hr>
-@endforeach

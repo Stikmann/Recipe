@@ -1,5 +1,7 @@
 <h1>{{ $recipe->name }}</h1>
 
+
+
 <p><strong>{{ __('messages.category') }}:</strong> {{ $recipe->category->name }}</p>
 
 <p><strong>{{ __('messages.description') }}:</strong></p>

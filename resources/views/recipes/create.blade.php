@@ -23,14 +23,16 @@
     <br><br>
 
     <label>{{ __('messages.preparation_steps') }}:</label><br>
-    <textarea name="preparation_steps"></textarea>
+<textarea name="preparation_steps"></textarea>
 
-    <br><br>
+<br><br>
 
-    <label>
-        <input type="checkbox" name="visibility" checked>
-        {{ __('messages.public') }}
-    </label>
+
+
+<label>
+    <input type="checkbox" name="visibility" checked>
+    {{ __('messages.public') }}
+</label>
 
     <br><br>
 

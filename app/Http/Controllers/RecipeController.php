@@ -15,6 +15,10 @@ class RecipeController extends Controller
 {
     $recipes = Recipe::query();
 
+if (!auth()->check() || !auth()->user()->isAdmin()) {
+    $recipes->where('visibility', true);
+}
+
     if ($request->search) {
         $recipes->where(function ($query) use ($request) {
             $query->where('name', 'like', '%' . $request->search . '%')
@@ -38,7 +42,7 @@ class RecipeController extends Controller
      */
     public function create()
     {
-        if (!auth()->user()->isAdmin()) {
+        if (!auth()->check()) {
     abort(403);
 }
         $categories = Category::all();
@@ -51,7 +55,7 @@ class RecipeController extends Controller
      */
     public function store(Request $request)
     {
-        if (!auth()->user()->isAdmin()) {
+        if (!auth()->check()) {
     abort(403);
 }
         $request->validate([
@@ -78,6 +82,12 @@ class RecipeController extends Controller
      */
    public function show(Recipe $recipe)
 {
+    if (!$recipe->visibility &&
+        (!auth()->check() || !auth()->user()->isAdmin()))
+    {
+        abort(403);
+    }
+
     $recipe->load('comments.user');
 
     return view('recipes.show', compact('recipe'));
@@ -88,9 +98,11 @@ class RecipeController extends Controller
      */
     public function edit(string $id)
 {
-    if (!auth()->user()->isAdmin()) {
-        abort(403);
-    }
+   $recipe = Recipe::findOrFail($id);
+
+if ($recipe->author_user_id !== auth()->id() && !auth()->user()->isAdmin()) {
+    abort(403);
+}
 
     $recipe = Recipe::findOrFail($id);
     $categories = Category::all();
@@ -103,9 +115,7 @@ class RecipeController extends Controller
      */
    public function update(Request $request, string $id)
 {
-    if (!auth()->user()->isAdmin()) {
-        abort(403);
-    }
+    
 
     $request->validate([
         'category_id' => 'required',
@@ -115,6 +125,9 @@ class RecipeController extends Controller
     ]);
 
     $recipe = Recipe::findOrFail($id);
+    if ($recipe->author_user_id !== auth()->id() && !auth()->user()->isAdmin()) {
+    abort(403);
+}
 
     $recipe->update([
         'category_id' => $request->category_id,
@@ -132,11 +145,12 @@ class RecipeController extends Controller
      */
     public function destroy(string $id)
 {
-    if (!auth()->user()->isAdmin()) {
-        abort(403);
-    }
+    
 
     $recipe = Recipe::findOrFail($id);
+    if ($recipe->author_user_id !== auth()->id() && !auth()->user()->isAdmin()) {
+    abort(403);
+}
 
     $recipe->delete();
 

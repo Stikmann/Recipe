@@ -1,5 +1,3 @@
-<a href="{{ route('language.switch', 'en') }}">EN</a> |
-<a href="{{ route('language.switch', 'lv') }}">LV</a>
 <h1>{{ __('messages.categories') }}</h1>
 
 @auth
@@ -22,7 +20,8 @@
                     @csrf
                     @method('DELETE')
 
-                    <button type="submit"> {{ __('messages.delete') }} </button>
+                    <button type="submit">
+    {{ __('messages.delete') }} </button>
                 </form>
             @endif
         @endauth

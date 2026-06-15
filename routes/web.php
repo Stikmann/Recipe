@@ -15,7 +15,7 @@ Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])
     ->name('comments.destroy');
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('recipes.index');
 });
 
 Route::get('/dashboard', function () {
